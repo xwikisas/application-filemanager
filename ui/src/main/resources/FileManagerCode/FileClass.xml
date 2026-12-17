@@ -52,7 +52,7 @@
       <name>description</name>
       <number>2</number>
       <prettyName>Description</prettyName>
-      <script>{{velocity}}$doc.content{{/velocity}}</script>
+      <script>{{velocity}}$services.rendering.escape($doc.content, 'xwiki/2.1'){{/velocity}}</script>
       <unmodifiable>0</unmodifiable>
       <validationMessage/>
       <validationRegExp/>
