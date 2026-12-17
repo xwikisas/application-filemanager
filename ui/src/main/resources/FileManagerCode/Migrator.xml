@@ -70,8 +70,8 @@
   (% class="buttonwrapper" %)[[Migrate&gt;&gt;||queryString="migrate=true&amp;form_token=$!services.csrf.token"]]
   {{/warning}}
 
-  ## Escape {{ in the rendered content to be sure that the HTML macro is not closed unintentionally.
-  {{html}}$doc.getRenderedContent($doc.content, $doc.syntax.toIdString()).replace('{{', '&amp;#123;&amp;#123;'){{/html}}
+  ## Display the content with the rights of its own author, not those of this page or of the sheet that includes it.
+  {{include reference="$services.rendering.escape($services.model.serialize($doc.documentReference, 'default'), 'xwiki/2.1')" /}}
 #end
 
 #macro (migrate)
