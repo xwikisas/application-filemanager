@@ -82,7 +82,7 @@
         <name>name</name>
         <number>1</number>
         <prettyName>Name</prettyName>
-        <script>{{velocity}}$doc.plainTitle{{/velocity}}</script>
+        <script>{{velocity}}$services.rendering.escape($doc.plainTitle, 'xwiki/2.1'){{/velocity}}</script>
         <unmodifiable>0</unmodifiable>
         <validationMessage/>
         <validationRegExp/>
