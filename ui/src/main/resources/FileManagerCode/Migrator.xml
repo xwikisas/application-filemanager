@@ -71,7 +71,8 @@
   {{/warning}}
 
   ## Display the content with the rights of its own author, not those of this page or of the sheet that includes it.
-  {{include reference="$services.rendering.escape($services.model.serialize($doc.documentReference, 'default'), 'xwiki/2.1')" /}}
+  ## On XWiki 14.10.x the include macro uses the rights of the including author unless author="TARGET" is set.
+  {{include reference="$services.rendering.escape($services.model.serialize($doc.documentReference, 'default'), 'xwiki/2.1')" author="TARGET" /}}
 #end
 
 #macro (migrate)
