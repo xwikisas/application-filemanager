@@ -60,7 +60,7 @@
   #if ($xcontext.action == 'get')
     $response.sendError(404, $message)
   #else
-    {{info}}$message{{/info}}
+    {{info}}$services.rendering.escape($message, 'xwiki/2.1'){{/info}}
   #end
 #else
   #if ($xcontext.action == 'get')
