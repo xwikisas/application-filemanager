@@ -467,13 +467,15 @@
     #end
   #end
 #end
+## Escape the drive reference, it comes from the macro parameter and is written as a link target.
+#set ($escapedDriveReference = "doc:$services.rendering.escape($services.model.serialize($driveReference, 'default'), 'xwiki/2.1')")
 #if ($i == 0)
   * {{translation key="fileManager.recentFiles.noFiles"/}}
   #if ($services.security.authorization.hasAccess('edit', $driveReference.parent))
-    * [[{{translation key="fileManager.recentFiles.addFiles"/}}&gt;&gt;$driveReference||queryString="#?driveNode=$escapetool.url($driveReference.name)"]]
+    * [[{{translation key="fileManager.recentFiles.addFiles"/}}&gt;&gt;$escapedDriveReference||queryString="#?driveNode=$escapetool.url($driveReference.name)"]]
   #end
 #else
-  * [[{{translation key="fileManager.recentFiles.seeAllFiles"/}}&gt;&gt;$driveReference||queryString="#?driveNode=%2FallFiles"]]
+  * [[{{translation key="fileManager.recentFiles.seeAllFiles"/}}&gt;&gt;$escapedDriveReference||queryString="#?driveNode=%2FallFiles"]]
 #end
 {{/velocity}}</code>
     </property>
